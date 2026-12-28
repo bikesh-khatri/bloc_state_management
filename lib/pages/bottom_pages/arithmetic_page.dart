@@ -120,7 +120,7 @@ class ArithmeticPage extends StatelessWidget {
               BlocBuilder<ArithmeticViewmodel, ArithmeticState>(
                 builder: (context, state) {
                   return Text(
-                    state.error?? state.result.toString(),
+                    state.error ?? 'Result : ${state.result ?? 0}',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineSmall,
                   );

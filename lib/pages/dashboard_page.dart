@@ -3,6 +3,9 @@ import 'package:bloc_state_management/pages/bottom_pages/employee_details_page.d
 import 'package:bloc_state_management/pages/bottom_pages/simple_interest_page.dart';
 import 'package:bloc_state_management/pages/bottom_pages/student_details_page.dart';
 import 'package:bloc_state_management/view_model/arithmetic_viewmodel.dart';
+import 'package:bloc_state_management/view_model/employee_viewmodel.dart';
+import 'package:bloc_state_management/view_model/simple_interest_viewmodel.dart';
+import 'package:bloc_state_management/view_model/student_viewmodel.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,9 +24,17 @@ class _DashboardPageState extends State<DashboardPage> {
     BlocProvider(create: (context)=> ArithmeticViewmodel(),
     child: ArithmeticPage() ,
     ),
-    StudentDetailsPage(),
-    const SimpleInterestPage(),
-    EmployeeDetailsPage(),
+    BlocProvider(create: (context)=> StudentViewmodel(),
+    child: StudentDetailsPage() ,
+    ),
+    BlocProvider(
+      create: (context) => SimpleInterestViewmodel(),
+      child: SimpleInterestPage(),
+    ),
+    BlocProvider(
+      create: (context) => EmployeeViewmodel(),
+      child: EmployeeDetailsPage(),
+    ),
   ];
 
   @override

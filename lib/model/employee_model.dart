@@ -1,5 +1,5 @@
-class Employee {
-  const Employee({
+class EmployeeModel {
+  const EmployeeModel({
     required this.employeeId,
     required this.firstName,
     required this.lastName,
